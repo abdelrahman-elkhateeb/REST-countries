@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import { fetchCountry } from "./api/countries";
+import { fetchAllCountries } from "./api/countries";
 
 function App() {
 
   useEffect(() => {
-    fetchCountry("xyz").then(console.log).catch(console.error);
+    fetchAllCountries().then(c => console.log(c));
   }, []);
 
   return (
