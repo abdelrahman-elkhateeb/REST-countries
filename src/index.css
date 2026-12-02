@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+/* Dark mode is driven by a `dark` class on <html> (you'll toggle it in the theme step) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-light-bg: hsl(0 0% 98%);
+  --color-light-text: hsl(200 15% 8%);
+  --color-light-input: hsl(0 0% 52%);
+  --color-dark-bg: hsl(207 26% 17%);
+  --color-dark-el: hsl(209 23% 22%);
+}
+
+body {
+  @apply bg-light-bg text-light-text font-sans antialiased dark:bg-dark-bg dark:text-white;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  color-scheme: light;
+  transition: background-color 0.2s ease;
+}
+
+html.dark {
+  color-scheme: dark; /* native scrollbars, inputs and the select menu follow the theme */
+}

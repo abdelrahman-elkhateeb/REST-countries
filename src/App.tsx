@@ -1,20 +1,19 @@
-import { useEffect } from "react";
-import { fetchAllCountries } from "./api/countries";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import CountryGrid from "./components/CountryGrid";
+import Layout from "./components/Layout";
+import { LoadingState } from "./components/StatusMessage";
+import { useCountries } from "./hooks/useCountries";
 
-const queryClient = new QueryClient();
 function App() {
+  const { data, isPending, isError, error } = useCountries();
 
-  useEffect(() => {
-    fetchAllCountries().then(c => console.log(c));
-  }, []);
+  if (isPending) return <Layout><LoadingState/></Layout>;
+  
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ReactQueryDevtools />
-      <h1>hi</h1>
-    </QueryClientProvider>
+
+    <Layout isDark={false} onToggleTheme={() => { }}>
+      <CountryGrid countries={data} />
+    </Layout>
   )
 }
 
