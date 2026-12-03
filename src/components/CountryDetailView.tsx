@@ -1,27 +1,18 @@
 import { Link } from "react-router";
+import type { CountryDetail } from "../types/countryTypes";
 
-// The shape this view needs to DISPLAY.
-// Your job: design your own `CountryDetail` type + converter so you can pass these in.
-// Everything here is already "clean" (strings / numbers / string[]), no raw API shapes.
-export type CountryDetailViewProps = {
-  name: string;
-  nativeName: string;
-  flagUrl: string;
-  population: number;
-  region: string;
-  subregion: string;
-  capital: string;
-  tlds: string[];
-  currencies: string[];
-  languages: string[];
-  borders: { code: string; name: string }[]; // you turn border CODES into names
+type BorderLink = { code: string; name: string };
+
+type CountryDetailViewProps = {
+  country: CountryDetail;
+  borders: BorderLink[];
 };
 
-export default function CountryDetailView(props: CountryDetailViewProps) {
+export default function CountryDetailView({ country, borders }: CountryDetailViewProps) {
   const {
     name, nativeName, flagUrl, population, region, subregion,
-    capital, tlds, currencies, languages, borders,
-  } = props;
+    capital, tlds, currencies, languages,
+  } = country;
 
   return (
     <article className="grid items-center gap-11 lg:grid-cols-2 lg:gap-28">
